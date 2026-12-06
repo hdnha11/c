@@ -1,3 +1,4 @@
+#include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,8 +26,12 @@ void read_input(InputBuffer *input_buffer) {
       getline(&input_buffer->buffer, &input_buffer->buffer_length, stdin);
 
   if (bytes_read < 0) {
-    perror("Error reading input");
-    exit(EXIT_FAILURE);
+    if (errno) {
+      perror("Error reading input");
+      exit(EXIT_FAILURE);
+    } else {
+      exit(EXIT_SUCCESS);
+    }
   }
 
   // Ignore trailing newline
