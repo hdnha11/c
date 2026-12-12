@@ -2,7 +2,8 @@ ansiesc/colors_and_styles
 arena/arena
 arena/basic
 arena/myimpl
-db/db
+db/bin
+db/obj
 ipc/sharedmem/reader
 ipc/sharedmem/sync_reader
 ipc/sharedmem/writer
